@@ -85,6 +85,7 @@ Every change returns the whole updated board as JSON.
 
 | Method   | Path                    | Body                                                               |
 | -------- | ----------------------- | ------------------------------------------------------------------ |
+| `GET`    | `/api/health`           | none; returns `{ "status": "ok" }`                                 |
 | `GET`    | `/api/board`            | none                                                               |
 | `POST`   | `/api/columns`          | `{ title }`                                                        |
 | `PATCH`  | `/api/columns/:id`      | `{ title }`                                                        |

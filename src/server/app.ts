@@ -83,6 +83,10 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   /** Validate against the current board and apply the change inside the store's update queue. */
   const mutate = (res: Response, fn: (board: Board) => Board) => store.update(fn).then((board) => res.json(board));
 
+  api.get('/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
   api.get(
     '/board',
     route(async (_req, res) => res.json(await store.get())),
