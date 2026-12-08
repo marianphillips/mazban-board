@@ -24,6 +24,11 @@ class HttpError extends Error {
   }
 }
 
+function field(req: Request, name: string): unknown {
+  const body: unknown = req.body;
+  return typeof body === 'object' && body !== null ? (body as Record<string, unknown>)[name] : undefined;
+}
+
 function requireString(value: unknown, field: string, maxLength: number): string {
   if (typeof value !== 'string' || !value.trim()) throw new HttpError(400, `"${field}" is required`);
   if (value.length > maxLength) throw new HttpError(400, `"${field}" must be at most ${maxLength} characters`);
@@ -76,8 +81,7 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   const api = express.Router();
 
   /** Validate against the current board and apply the change inside the store's update queue. */
-  const mutate = (res: Response, fn: (board: Board) => Board) =>
-    store.update(fn).then((board) => res.json(board));
+  const mutate = (res: Response, fn: (board: Board) => Board) => store.update(fn).then((board) => res.json(board));
 
   api.get(
     '/board',
@@ -87,7 +91,7 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   api.post(
     '/columns',
     route(async (req, res) => {
-      const title = requireString(req.body?.title, 'title', 100);
+      const title = requireString(field(req, 'title'), 'title', 100);
       res.status(201);
       return mutate(res, (b) => addColumn(b, title));
     }),
@@ -96,7 +100,7 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   api.patch(
     '/columns/:id',
     route(async (req, res) => {
-      const title = requireString(req.body?.title, 'title', 100);
+      const title = requireString(field(req, 'title'), 'title', 100);
       return mutate(res, (b) => {
         assertColumn(b, req.params.id as string);
         return renameColumn(b, req.params.id as string, title);
@@ -117,7 +121,7 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   api.post(
     '/columns/:id/move',
     route(async (req, res) => {
-      const toIndex = optionalIndex(req.body?.toIndex, 'toIndex');
+      const toIndex = optionalIndex(field(req, 'toIndex'), 'toIndex');
       if (toIndex === undefined) throw new HttpError(400, '"toIndex" is required');
       return mutate(res, (b) => {
         assertColumn(b, req.params.id as string);
@@ -129,10 +133,10 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   api.post(
     '/cards',
     route(async (req, res) => {
-      const columnId = requireString(req.body?.columnId, 'columnId', 100);
-      const title = requireString(req.body?.title, 'title', 200);
-      const description = optionalString(req.body?.description, 'description', 4000);
-      const priority = optionalPriority(req.body?.priority);
+      const columnId = requireString(field(req, 'columnId'), 'columnId', 100);
+      const title = requireString(field(req, 'title'), 'title', 200);
+      const description = optionalString(field(req, 'description'), 'description', 4000);
+      const priority = optionalPriority(field(req, 'priority'));
       res.status(201);
       return mutate(res, (b) => {
         assertColumn(b, columnId);
@@ -144,10 +148,10 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   api.patch(
     '/cards/:id',
     route(async (req, res) => {
-      const title = optionalString(req.body?.title, 'title', 200);
+      const title = optionalString(field(req, 'title'), 'title', 200);
       if (title !== undefined && !title.trim()) throw new HttpError(400, '"title" cannot be empty');
-      const description = optionalString(req.body?.description, 'description', 4000);
-      const priority = optionalPriority(req.body?.priority);
+      const description = optionalString(field(req, 'description'), 'description', 4000);
+      const priority = optionalPriority(field(req, 'priority'));
       return mutate(res, (b) => {
         assertCard(b, req.params.id as string);
         return updateCard(b, req.params.id as string, { title, description, priority });
@@ -168,8 +172,8 @@ export function createApp(store: BoardStore, options: AppOptions = {}) {
   api.post(
     '/cards/:id/move',
     route(async (req, res) => {
-      const toColumnId = requireString(req.body?.toColumnId, 'toColumnId', 100);
-      const toIndex = optionalIndex(req.body?.toIndex, 'toIndex');
+      const toColumnId = requireString(field(req, 'toColumnId'), 'toColumnId', 100);
+      const toIndex = optionalIndex(field(req, 'toIndex'), 'toIndex');
       return mutate(res, (b) => {
         assertCard(b, req.params.id as string);
         assertColumn(b, toColumnId);

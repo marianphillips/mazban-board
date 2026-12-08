@@ -34,6 +34,7 @@ export function CardView({ card, columnId, onOpen }: Props) {
   });
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <li
       ref={setNodeRef}
       className={`card${isDragging ? ' is-dragging' : ''}`}

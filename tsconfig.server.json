@@ -13,6 +13,5 @@
     "outDir": "dist",
     "types": ["node"]
   },
-  "include": ["src/server", "src/shared"],
-  "exclude": ["**/*.test.ts"]
+  "include": ["src/server", "src/shared"]
 }

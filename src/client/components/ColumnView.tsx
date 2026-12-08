@@ -53,7 +53,12 @@ export function ColumnView({ board, column, query, onOpenCard, onAddCard, onRena
         <span className="count" aria-label={`${column.cardIds.length} cards`}>
           {column.cardIds.length}
         </span>
-        <button type="button" className="icon-btn danger" aria-label={`Delete column ${column.title}`} onClick={handleRemove}>
+        <button
+          type="button"
+          className="icon-btn danger"
+          aria-label={`Delete column ${column.title}`}
+          onClick={handleRemove}
+        >
           ×
         </button>
       </header>

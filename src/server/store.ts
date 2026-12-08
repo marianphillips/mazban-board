@@ -57,12 +57,3 @@ export function createFileStore(filePath: string): BoardStore {
       }),
   };
 }
-
-/** In-memory store, used by tests. */
-export function createMemoryStore(initial: Board = createDefaultBoard()): BoardStore {
-  let board = initial;
-  return {
-    get: async () => board,
-    update: async (fn) => (board = fn(board)),
-  };
-}

@@ -21,7 +21,10 @@ export function App() {
     setEditingCardId(null);
     if (!id) return;
     if (result.action === 'delete') {
-      void mutate(() => api.removeCard(id), (b) => removeCard(b, id));
+      void mutate(
+        () => api.removeCard(id),
+        (b) => removeCard(b, id),
+      );
     } else if (result.action === 'save') {
       const { columnId, ...changes } = result.values;
       const inColumn = (b: typeof board) => b?.columns.find((c) => c.cardIds.includes(id))?.id === columnId;

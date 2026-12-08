@@ -24,38 +24,39 @@ npm run dev
 
 Then open http://localhost:5173. `npm run dev` starts two processes:
 
-| Process | URL                   | What it does                                      |
-| ------- | --------------------- | ------------------------------------------------- |
-| client  | http://localhost:5173 | Vite dev server with hot reload; proxies `/api`   |
-| server  | http://localhost:3001 | Express API, restarts when server files change    |
+| Process | URL                   | What it does                                    |
+| ------- | --------------------- | ----------------------------------------------- |
+| client  | http://localhost:5173 | Vite dev server with hot reload; proxies `/api` |
+| server  | http://localhost:3001 | Express API, restarts when server files change  |
 
 ## Scripts
 
-| Command             | Description                                                   |
-| ------------------- | ------------------------------------------------------------- |
-| `npm run dev`       | Run the client and server in watch mode                       |
-| `npm run build`     | Type-check, build the client into `dist/client`, compile the server into `dist/server` |
-| `npm start`         | Run the production server; it serves the API and the built client on one port |
-| `npm test`          | Run the unit and API tests (Vitest + Supertest)               |
-| `npm run typecheck` | Type-check the client and server                              |
+| Command             | Description                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run dev`       | Run the client and server in watch mode                                                          |
+| `npm run build`     | Type-check, build the client into `dist/client`, compile the server into `dist/server`           |
+| `npm start`         | Run the production server; it serves the API and the built client on one port                    |
+| `npm run typecheck` | Type-check the client and server                                                                 |
+| `npm run lint`      | Lint with ESLint (TypeScript, React hooks and accessibility rules); `lint:fix` fixes what it can |
+| `npm run format`    | Format everything with Prettier; `format:check` only reports                                     |
 
 ## Configuration
 
-| Variable    | Default           | Description                       |
-| ----------- | ----------------- | --------------------------------- |
+| Variable    | Default           | Description                        |
+| ----------- | ----------------- | ---------------------------------- |
 | `PORT`      | `3001`            | Port the Express server listens on |
-| `DATA_FILE` | `data/board.json` | Where the board is saved          |
+| `DATA_FILE` | `data/board.json` | Where the board is saved           |
 
 The data file is created automatically the first time the server starts. The `data/` folder is git-ignored.
 
 ## Keyboard controls
 
-| Key                | On a card                       | On a column's ⠿ handle |
-| ------------------ | ------------------------------- | ---------------------- |
-| `Enter`            | Open the card                   | n/a                    |
-| `Space`            | Pick up / drop                  | Pick up / drop         |
-| Arrow keys         | Move while picked up            | Move while picked up   |
-| `Esc`              | Cancel the drag                 | Cancel the drag        |
+| Key        | On a card            | On a column's ⠿ handle |
+| ---------- | -------------------- | ---------------------- |
+| `Enter`    | Open the card        | n/a                    |
+| `Space`    | Pick up / drop       | Pick up / drop         |
+| Arrow keys | Move while picked up | Move while picked up   |
+| `Esc`      | Cancel the drag      | Cancel the drag        |
 
 ## Project structure
 
@@ -82,16 +83,16 @@ src/
 
 Every change returns the whole updated board as JSON.
 
-| Method   | Path                     | Body                                          |
-| -------- | ------------------------ | --------------------------------------------- |
-| `GET`    | `/api/board`             | none                                          |
-| `POST`   | `/api/columns`           | `{ title }`                                   |
-| `PATCH`  | `/api/columns/:id`       | `{ title }`                                   |
-| `DELETE` | `/api/columns/:id`       | none (deletes the column's cards too)         |
-| `POST`   | `/api/columns/:id/move`  | `{ toIndex }`                                 |
-| `POST`   | `/api/cards`             | `{ columnId, title, description?, priority? }` |
-| `PATCH`  | `/api/cards/:id`         | `{ title?, description?, priority? }`         |
-| `DELETE` | `/api/cards/:id`         | none                                          |
-| `POST`   | `/api/cards/:id/move`    | `{ toColumnId, toIndex? }` (no `toIndex` puts the card at the end) |
+| Method   | Path                    | Body                                                               |
+| -------- | ----------------------- | ------------------------------------------------------------------ |
+| `GET`    | `/api/board`            | none                                                               |
+| `POST`   | `/api/columns`          | `{ title }`                                                        |
+| `PATCH`  | `/api/columns/:id`      | `{ title }`                                                        |
+| `DELETE` | `/api/columns/:id`      | none (deletes the column's cards too)                              |
+| `POST`   | `/api/columns/:id/move` | `{ toIndex }`                                                      |
+| `POST`   | `/api/cards`            | `{ columnId, title, description?, priority? }`                     |
+| `PATCH`  | `/api/cards/:id`        | `{ title?, description?, priority? }`                              |
+| `DELETE` | `/api/cards/:id`        | none                                                               |
+| `POST`   | `/api/cards/:id/move`   | `{ toColumnId, toIndex? }` (no `toIndex` puts the card at the end) |
 
 `priority` is `low`, `medium` or `high`. Errors come back as `{ "error": "message" }` with a 400 or 404 status.

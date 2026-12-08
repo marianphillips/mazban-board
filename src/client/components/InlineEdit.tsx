@@ -13,7 +13,12 @@ export function InlineEdit({ value, label, className, onSave }: Props) {
 
   if (draft === null) {
     return (
-      <button type="button" className={`inline-edit ${className ?? ''}`} title="Click to rename" onClick={() => setDraft(value)}>
+      <button
+        type="button"
+        className={`inline-edit ${className ?? ''}`}
+        title="Click to rename"
+        onClick={() => setDraft(value)}
+      >
         {value}
       </button>
     );
