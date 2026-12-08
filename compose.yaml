@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: mazban-board
+    pull_policy: build
+    ports:
+      - '${PORT:-3001}:3001'
+    volumes:
+      - mazban-data:/app/data
+
+volumes:
+  mazban-data:

@@ -40,6 +40,14 @@ Then open http://localhost:5173. `npm run dev` starts two processes:
 | `npm run lint`      | Lint with ESLint (TypeScript, React hooks and accessibility rules); `lint:fix` fixes what it can |
 | `npm run format`    | Format everything with Prettier; `format:check` only reports                                     |
 
+## Running with Docker
+
+```bash
+docker compose up
+```
+
+Then open http://localhost:3001. This builds the production image (rebuilding on every `up`, so it always runs your latest code) and runs the server as a non-root user. The board is saved in the `mazban-data` volume, so it survives restarts. If port 3001 is in use, for example by `npm run dev`, pick another: `PORT=3002 docker compose up`.
+
 ## Configuration
 
 | Variable    | Default           | Description                        |
