@@ -46,7 +46,7 @@ Then open http://localhost:5173. `npm run dev` starts two processes:
 docker compose up
 ```
 
-Then open http://localhost:3001. This builds the production image (rebuilding on every `up`, so it always runs your latest code) and runs the server as a non-root user. The board is saved in the `mazban-data` volume, so it survives restarts. If port 3001 is in use, for example by `npm run dev`, pick another: `PORT=3002 docker compose up`.
+Then open http://localhost:3001. This builds the production image (rebuilding on every `up`, so it always runs your latest code) and runs the server as a non-root user. It uses the same `data/board.json` as `npm run dev`. Don't run both at once, or they'll overwrite each other's changes. If port 3001 is in use, for example by `npm run dev`, pick another: `PORT=3002 docker compose up`.
 
 ## Configuration
 

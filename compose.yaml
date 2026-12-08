@@ -6,7 +6,4 @@ services:
     ports:
       - '${PORT:-3001}:3001'
     volumes:
-      - mazban-data:/app/data
-
-volumes:
-  mazban-data:
+      - ./data:/app/data
